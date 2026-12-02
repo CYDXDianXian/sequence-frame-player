@@ -19,6 +19,7 @@ htmlcov/
 # Packaging & build artifacts
 build/
 dist/
+_bundle_bin/
 *.egg-info/
 *.spec
 *.app/

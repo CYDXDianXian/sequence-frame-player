@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python&logoColor=white)
 ![PySide6](https://img.shields.io/badge/GUI-PySide6-41CD52?logo=qt&logoColor=white)
 ![FFmpeg](https://img.shields.io/badge/Export-FFmpeg-007808?logo=ffmpeg&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-lightgrey)
+![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 基于 **Python + PySide6 + FFmpeg** 构建的专业桌面端序列帧播放与视频导出工具。
@@ -97,7 +97,19 @@ python main.py /path/to/shot_0001.png
 
 ```bash
 python -m unittest discover -s tests -v
+python main.py --self-check
 ```
+
+## 自动打包与发布 (GitHub Actions)
+
+仓库已内置跨平台 CI 与云端打包工作流（自动为 **Windows x64**、**macOS arm64**、**Linux x64** 构建独立可执行程序并内置静态 `ffmpeg`）：
+
+- **自动发布 Release**：推送形如 `v*` 的版本标签即可触发三端构建并自动聚合发布到 GitHub Releases：
+  ```bash
+  git tag v1.0.0
+  git push origin v1.0.0
+  ```
+- **手动触发构建**：在 GitHub 仓库的 **Actions → Build & Release Cross-Platform Packages → Run workflow** 中手动触发，构建产物将作为 Artifacts 保留 30 天。
 
 ## 开源协议
 
