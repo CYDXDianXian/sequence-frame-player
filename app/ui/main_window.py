@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Optional
 
 from PySide6.QtCore import QSettings, Qt
-from PySide6.QtGui import QAction, QColor, QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QColor, QIcon, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QFileDialog,
     QHBoxLayout,
@@ -40,7 +40,7 @@ from app.ui.canvas_view import CanvasView
 from app.ui.export_dialog import ExportDialog, reveal_in_file_manager
 from app.ui.inspector_panel import InspectorPanel
 from app.ui.range_timeline import RangeTimeline
-from app.utils.paths import find_ffmpeg
+from app.utils.paths import find_ffmpeg, get_app_icon_path
 
 
 class MainWindow(QMainWindow):
@@ -51,6 +51,9 @@ class MainWindow(QMainWindow):
     def __init__(self, initial_paths: Optional[list[Path]] = None) -> None:
         super().__init__()
         self.setWindowTitle("序列帧播放器 · Sequence Frame Player")
+        icon_path = get_app_icon_path()
+        if icon_path is not None:
+            self.setWindowIcon(QIcon(str(icon_path)))
         self.resize(1340, 840)
         self.setMinimumSize(980, 640)
 

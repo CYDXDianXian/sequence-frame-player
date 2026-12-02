@@ -56,7 +56,31 @@ class TestMainWindowSmoke(unittest.TestCase):
             assert snap is not None
             self.assertEqual((snap.width(), snap.height()), (64, 48))
 
+            self.assertFalse(win.windowIcon().isNull())
+
             win.close()
+
+    def test_multiplatform_icon_assets_exist_and_valid(self) -> None:
+        from app.utils.paths import get_app_icon_path, get_resource_dir
+
+        icon_dir = get_resource_dir() / "assets" / "icons"
+        for filename in ("app_icon.icns", "app_icon.ico", "app_icon.png", "app_icon_512.png", "app_icon_256.png", "app_icon_macos.png"):
+            p = icon_dir / filename
+            self.assertTrue(p.is_file() and p.stat().st_size > 1024, f"Missing or invalid icon: {p}")
+
+        # Verify ICO header (reserved=0, type=1, 7 embedded resolutions)
+        import struct
+
+        ico_bytes = (icon_dir / "app_icon.ico").read_bytes()
+        reserved, ico_type, count = struct.unpack("<HHH", ico_bytes[:6])
+        self.assertEqual((reserved, ico_type, count), (0, 1, 7))
+
+        # Verify ICNS magic header
+        icns_bytes = (icon_dir / "app_icon.icns").read_bytes()
+        self.assertEqual(icns_bytes[:4], b"icns")
+
+        resolved = get_app_icon_path()
+        self.assertIsNotNone(resolved)
 
 
 if __name__ == "__main__":

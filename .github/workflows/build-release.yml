@@ -105,6 +105,8 @@ jobs:
 
           pyinstaller --noconfirm --clean --windowed --onedir `
             --name "SequenceFramePlayer" `
+            --icon "assets\icons\app_icon.ico" `
+            --add-data "assets\icons;assets\icons" `
             --add-binary "_bundle_bin\ffmpeg.exe;bin" `
             main.py
 
@@ -124,6 +126,8 @@ jobs:
           pyinstaller --noconfirm --clean --windowed --onedir \
             --name "SequenceFramePlayer" \
             --osx-bundle-identifier "com.antigravity.sequence-frame-player" \
+            --icon "assets/icons/app_icon.icns" \
+            --add-data "assets/icons:assets/icons" \
             --add-binary "_bundle_bin/ffmpeg:bin" \
             main.py
 
@@ -142,6 +146,7 @@ jobs:
 
           pyinstaller --noconfirm --clean --windowed --onedir \
             --name "SequenceFramePlayer" \
+            --add-data "assets/icons:assets/icons" \
             --add-binary "_bundle_bin/ffmpeg:bin" \
             main.py
 

@@ -59,3 +59,22 @@ def find_ffmpeg() -> Optional[str]:
 
 def find_ffprobe() -> Optional[str]:
     return find_external_binary("ffprobe")
+
+
+def get_app_icon_path() -> Optional[Path]:
+    """Return the best platform-appropriate application icon path."""
+    icon_dir = get_resource_dir() / "assets" / "icons"
+    system = platform.system()
+    if system == "Darwin":
+        candidates = ["app_icon_macos.png", "app_icon.icns", "app_icon.png"]
+    elif system == "Windows":
+        candidates = ["app_icon.ico", "app_icon.png", "app_icon_256.png"]
+    else:
+        candidates = ["app_icon.png", "app_icon_512.png", "app_icon_256.png"]
+
+    for name in candidates:
+        candidate = icon_dir / name
+        if candidate.is_file():
+            return candidate
+    return None
+

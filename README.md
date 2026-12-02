@@ -89,7 +89,11 @@ python main.py /path/to/shot_0001.png
 ├── app/
 │   ├── core/                # 序列识别、帧缓存、播放引擎、音频控制与视频导出
 │   ├── ui/                  # 主窗口、画布视图、时间轴、检视面板、导出弹窗与主题样式
-│   └── utils/               # 路径与外部工具定位
+│   └── utils/               # 路径、应用图标与外部工具定位
+├── assets/
+│   └── icons/               # 多端图标套件 (.icns / .ico / .png)
+├── scripts/
+│   └── build_icons.py       # 从主视觉源图重新生成全平台图标脚本
 └── tests/                   # 单元测试与无头 GUI 冒烟测试
 ```
 
