@@ -106,7 +106,7 @@ python main.py --self-check
 
 ## 自动打包与发布 (GitHub Actions)
 
-仓库已内置跨平台 CI 与云端打包工作流（自动为 **Windows x64**、**macOS arm64**、**Linux x64** 构建独立可执行程序并内置静态 `ffmpeg`）：
+仓库已内置跨平台云端打包与发布工作流（[build-release.yml](.github/workflows/build-release.yml)），在打包前后会自动运行单元测试与 `--self-check` 自检，并为 **Windows x64**、**macOS arm64**、**Linux x64** 构建独立可执行程序（内置静态 `ffmpeg`）：
 
 - **自动发布 Release**：推送形如 `v*` 的版本标签即可触发三端构建并自动聚合发布到 GitHub Releases：
   ```bash
